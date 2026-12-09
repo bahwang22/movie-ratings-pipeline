@@ -29,6 +29,18 @@ RAW_DIR = os.path.join(DATA_DIR, "raw")              # data as acquired, untouch
 PROCESSED_DIR = os.path.join(DATA_DIR, "processed")  # cleaned output the dashboard reads
 CACHE_DIR = os.path.join(PROJECT_ROOT, "cache")      # saved API responses (not committed)
 
+MOVIES_CSV = os.path.join(PROCESSED_DIR, "movies.csv")  # the pipeline's final output
+
+# ---------------------------------------------------------------------------
+# What to collect
+# ---------------------------------------------------------------------------
+# 10 years x 5 pages x 20 movies/page = up to 1,000 movies.
+# OMDb's free tier is 1,000 requests/day, so a full first run may need two days —
+# the cache means the second day only fetches what's missing.
+FIRST_YEAR = 2015
+LAST_YEAR = 2024
+PAGES_PER_YEAR = 5
+
 # ---------------------------------------------------------------------------
 # API base URLs
 # ---------------------------------------------------------------------------

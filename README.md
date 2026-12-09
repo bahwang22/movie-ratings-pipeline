@@ -16,8 +16,20 @@ genres do they disagree most?), who it's for, and what the pipeline produces.*
 2. Get free API keys from [TMDB](https://www.themoviedb.org/settings/api) and
    [OMDb](https://www.omdbapi.com/apikey.aspx), then copy `.env.example` to `.env`
    and fill them in.
-3. Run the pipeline: *TODO*
-4. Launch the dashboard: *TODO*
+3. Run the pipeline (acquire → transform → save to `data/processed/movies.csv`):
+   ```bash
+   python3 run_pipeline.py                                              # 2015–2024, 100 movies/year
+   python3 run_pipeline.py --first-year 2019 --last-year 2019 --pages 2 # quick test run
+   ```
+   Every API response is cached in `cache/`, so re-runs are fast and use no API calls.
+   A full first run needs ~1,000 OMDb requests, which is the free tier's daily limit. If
+   the limit is reached, the run still finishes with the data it has; run it again the
+   next day to fetch the rest.
+4. Run the tests:
+   ```bash
+   pytest
+   ```
+5. Launch the dashboard: *TODO*
 
 ## Data Sources
 
@@ -28,7 +40,12 @@ genres do they disagree most?), who it's for, and what the pipeline produces.*
 
 ```
 experiments/      early attempts and exploration (kept to show development history)
-pipeline/         final pipeline code
+run_pipeline.py   runs the whole pipeline
+pipeline/         final pipeline code (tests are inside each module)
+  settings.py     paths, years, API keys from .env
+  acquire.py      TMDB + OMDb requests, disk cache, retries, error handling
+  transform.py    parse ratings, reshape, merge, gap by genre
+  save.py         write/read data/processed/movies.csv
 data/raw/         data as acquired
 data/processed/   cleaned output used by the dashboard
 cache/            saved API responses (not committed)
