@@ -29,7 +29,10 @@ genres do they disagree most?), who it's for, and what the pipeline produces.*
    ```bash
    pytest
    ```
-5. Launch the dashboard: *TODO*
+5. Launch the dashboard (reads `data/processed/movies.csv`, so no API keys are needed):
+   ```bash
+   streamlit run dashboard.py
+   ```
 
 ## Data Sources
 
@@ -41,6 +44,7 @@ genres do they disagree most?), who it's for, and what the pipeline produces.*
 ```
 experiments/      early attempts and exploration (kept to show development history)
 run_pipeline.py   runs the whole pipeline
+dashboard.py      Streamlit + Plotly dashboard built on the pipeline output
 pipeline/         final pipeline code (tests are inside each module)
   settings.py     paths, years, API keys from .env
   acquire.py      TMDB + OMDb requests, disk cache, retries, error handling
