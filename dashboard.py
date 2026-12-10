@@ -92,7 +92,8 @@ st.title("Critics vs. Audiences")
 st.markdown("**Do critics and audiences agree on movies, and for which genres do they "
             "disagree most?**")
 st.caption("Audience = IMDb user rating · Critics = Rotten Tomatoes Tomatometer · "
-           f"the {len(rated):,} most-voted movies per year on TMDB (2015–2024) with both scores.")
+           f"{len(rated):,} movies with both scores, from each year's most-voted movies on TMDB "
+           f"({rated['year'].min()}–{rated['year'].max()}).")
 
 # ---------------------------------------------------------------------------
 # Filters — one row above the charts
