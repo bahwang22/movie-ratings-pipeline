@@ -13,3 +13,6 @@ venv/
 .pytest_cache/
 .DS_Store
 .vscode/
+
+# Output of experiments/03_transform.py (re-created by running it)
+data/processed/experiment3_movies.csv
